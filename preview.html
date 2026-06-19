@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Render Anything — 预览</title>
+  <link rel="stylesheet" href="dist/styles.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Consolas, "Fira Code", "Cascadia Code", monospace;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    h1 {
+      font-size: 22px;
+      color: #e8e8e8;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-size: 14px;
+      color: #9cdcfe;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #3c3c3c;
+    }
+    .section-title code {
+      font-size: 13px;
+      color: #ce9178;
+      background: #2d2d2d;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .demo-box {
+      background: #252526;
+      border: 1px solid #3c3c3c;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .demo-box + .demo-box { margin-top: 16px; }
+    .demo-box__header {
+      background: #2d2d2d;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: #aaa;
+      border-bottom: 1px solid #3c3c3c;
+      font-family: Consolas, monospace;
+    }
+    .demo-box__body {
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .loop-notice {
+      margin-top: 10px;
+      padding: 6px 12px;
+      background: #3a1a1a;
+      color: #f44747;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .preview-img {
+      display: block;
+      max-width: 100%;
+      border: 1px solid #3c3c3c;
+      border-radius: 8px;
+      margin-bottom: 28px;
+    }
+    .code-block {
+      background: #1e1e1e;
+      border: 1px solid #3c3c3c;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.7;
+      white-space: pre;
+    }
+    .code-block .kw { color: #569cd6; }
+    .code-block .str { color: #ce9178; }
+    .code-block .num { color: #b5cea8; }
+    .code-block .cmt { color: #6a9955; }
+    .code-block .tag { color: #4ec9b0; }
+    .code-block .fn  { color: #dcdcaa; }
+    .code-block .op  { color: #d4d4d4; }
+    .code-block .jsx { color: #9cdcfe; }
+  </style>
+</head>
+<body>
+
+  <h1>⚛️ React Render Anything</h1>
+  <p class="subtitle">
+    轻松渲染 JSON 数据、JavaScript 值、React 元素 &nbsp;|&nbsp;
+    React 18 CDN + 本地 <code>dist/index.umd.min.js</code>
+  </p>
+  <img
+    class="preview-img"
+    src="preview.png"
+    alt="React Render Anything 渲染效果预览"
+  />
+
+  <!-- ============================================================ -->
+  <!-- JSON 数据渲染                                                 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title">📦 渲染 JSON 数据 — 可折叠树形结构展示</h2>
+  <!-- ============================================================ -->
+  <!-- 完整示例：与 README 示例数据完全一致                           -->
+  <!-- ============================================================ -->
+  <h2 class="section-title">📋 完整示例 — <code>value=data</code>（来自 README）</h2>
+  <div class="demo-box">
+    <div class="demo-box__header">
+      // data = &#123; str, num, bool, none, undef, sym, list, badge(fn), element, looped &#125;
+    </div>
+    <div class="demo-box__body" id="demo-full">
+      <div class="code-block"><span class="cmt">// 构造示例数据</span>
+<span class="kw">const</span> <span class="fn">user</span> = { <span class="fn">name</span>: <span class="str">"admin"</span> };
+<span class="fn">user</span>.<span class="fn">self</span> = <span class="fn">user</span>; <span class="cmt">// 循环引用</span>
+
+<span class="kw">const</span> <span class="fn">data</span> = {
+  <span class="fn">str</span>:   <span class="str">"字符串"</span>,
+  <span class="fn">num</span>:   <span class="num">123</span>,
+  <span class="fn">bool</span>:  <span class="kw">false</span>,
+  <span class="fn">none</span>:  <span class="kw">null</span>,
+  <span class="fn">undef</span>: <span class="kw">undefined</span>,
+  <span class="fn">sym</span>:   <span class="fn">Symbol</span>(<span class="str">"foo"</span>),
+  <span class="fn">list</span>:  [<span class="num">1</span>, <span class="str">"2"</span>, <span class="kw">true</span>, { <span class="fn">k</span>: <span class="str">"1"</span>, <span class="fn">v</span>: <span class="str">"2"</span> }],
+  <span class="cmt">// 函数返回 React 元素，会被原地渲染</span>
+  <span class="fn">badge</span>:  () =&gt; &lt;<span class="tag">span</span> <span class="fn">style</span>={<span class="jsx">{ color: "red" }</span>}&gt;<span class="jsx">VIP</span>&lt;/<span class="tag">span</span>&gt;,
+  <span class="cmt">// 嵌套 React 元素</span>
+  <span class="fn">element</span>: &lt;<span class="tag">button</span> <span class="fn">onClick</span>={<span class="jsx">() =&gt; alert("hi")</span>}&gt;<span class="jsx">点我</span>&lt;/<span class="tag">button</span>&gt;,
+  <span class="cmt">// 循环引用 —— 渲染为可点击的 "loop" 标签</span>
+  <span class="fn">looped</span>: <span class="fn">user</span>,
+};
+
+
+  <!-- 1️⃣ React 18 CDN -->
+  <script defer crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <!-- 2️⃣ ReactDOM 18 CDN -->
+  <script defer crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <!-- 3️⃣ 本地 UMD 组件 -->
+  <script defer src="dist/index.umd.min.js"></script>
+  <!-- 4️⃣ 渲染脚本 -->
+  <script defer>
+    (function () {
+      "use strict";
+
+      var React = window.React;
+      var ReactDOM = window.ReactDOM;
+      var RenderAnything = window.ReactRenderAnything.default;
+      var createRoot = ReactDOM.createRoot;
+
+      // ============================================================
+      // 与 README 完全一致的示例数据
+      // ============================================================
+      var user = { name: "admin" };
+      user.self = user; // 循环引用
+
+      var data = {
+        str: "字符串",
+        num: 123,
+        bool: false,
+        none: null,
+        undef: undefined,
+        sym: Symbol("foo"),
+        list: [1, "2", true, { k: "1", v: "2" }],
+        badge: function () {
+          return React.createElement("span", { style: { color: "red" } }, "VIP");
+        },
+        element: React.createElement("button", {
+          onClick: function () { alert("hi"); },
+          style: {
+            padding: "4px 14px",
+            border: "1px solid #569cd6",
+            borderRadius: 4,
+            background: "#1a3a5c",
+            color: "#9cdcfe",
+            cursor: "pointer",
+            fontSize: 13,
+          },
+        }, "点我"),
+        looped: user,
+      };
+
+      // ============================================================
+      // 典型 JSON 数据 — API 返回的常见格式
+      // ============================================================
+      var jsonData = {
+        code: 0,
+        message: "success",
+        data: {
+          users: [
+            { id: 1, name: "Alice", email: "alice@example.com", active: true },
+            { id: 2, name: "Bob", email: "bob@example.com", active: false },
+          ],
+          total: 2,
+          page: 1,
+        },
+      };
+
+      // ============================================================
+      // 渲染工具
+      // ============================================================
+      function renderTo(id, value, extraProps) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        createRoot(el).render(
+          React.createElement(RenderAnything, Object.assign(
+            { value: value, className: "rra-root" },
+            extraProps || {}
+          ))
+        );
+      }
+
+      // -------------------------------------------------------
+      // ① 完整示例（README 数据）
+      // -------------------------------------------------------
+      renderTo("demo-full", data, {
+        onLoopClick: function (id) {
+          console.log("[onLoopClick] 循环引用节点 id:", id);
+        },
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

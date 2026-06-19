@@ -1,0 +1,134 @@
+/* ===================================================
+ *  react-render-anything  default styles
+ *  前缀 rra-  =  React Render Anything
+ *
+ *  所有类名均可由外部 CSS 覆盖，实现完全自定义
+ * =================================================== */
+
+/* ---- Root wrapper ---- */
+.rra-root {
+  --rra-kv-gap: 20px;
+  --rra-level-gap: 20px;
+
+  display: inline-block;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background-color: #252526;
+  color: #d4d4d4;
+  font-family: "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas,
+    monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---- Toggle (展开 / 折叠 点击区域) ---- */
+.rra-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+.rra-toggle:hover {
+  opacity: 0.75;
+}
+
+/* ---- 折叠按钮内的"展开""折叠"文字 ---- */
+.rra-toggle-text {
+  margin-right: 4px;
+}
+
+/* ---- 占位文字 (Array / Object) ---- */
+.rra-placeholder {
+  color: #808080;
+  font-style: italic;
+}
+
+/* ---- 折叠内容体 ---- */
+.rra-collapse-body {
+  /* 无额外默认样式 */
+}
+
+/* ---- 括号 [ ] { } ---- */
+.rra-bracket {
+  color: #d4d4d4;
+}
+
+/* ---- 键名 ---- */
+.rra-key {
+  color: #9cdcfe;
+}
+
+/* ---- 冒号分隔符 ---- */
+.rra-colon {
+  margin-right: var(--rra-kv-gap);
+}
+
+/* ---- 缩进容器 ---- */
+.rra-indent {
+  padding-left: var(--rra-level-gap);
+}
+
+/* ---- 键值对行 ---- */
+.rra-kv-row {
+  /* 无额外默认样式 */
+}
+
+/* ---- 基础值 ---- */
+.rra-value {
+  /* 基础无样式，类型变体见下方 */
+}
+
+/* ---- 值类型修饰（VS Code 暗黑模式色板）---- */
+.rra-value--nil {
+  color: #569cd6;
+  font-style: italic;
+}
+
+.rra-value--string {
+  color: #ce9178;
+}
+.rra-value--string::before {
+  content: '"';
+}
+.rra-value--string::after {
+  content: '"';
+}
+
+.rra-value--number {
+  color: #b5cea8;
+}
+
+.rra-value--bool {
+  color: #569cd6;
+}
+
+.rra-value--symbol {
+  color: #d7ba7d;
+}
+
+/* ---- 循环引用指示 ---- */
+.rra-loop {
+  cursor: pointer;
+  color: #f44747;
+  text-decoration: underline;
+  font-style: italic;
+}
+
+/* ---- 高亮闪烁（点击 loop 时触发） ---- */
+.rra--highlight {
+  color: #f44747 !important;
+  transition: color 0.15s;
+}
+
+/* ---- 数组容器 ---- */
+.rra-array {
+  /* 无额外默认样式 */
+}
+
+/* ---- 对象容器 ---- */
+.rra-object {
+  /* 无额外默认样式 */
+}
+
+/* ---- React 元素容器 ---- */
+.rra-react-element {
+  display: inline-block;
+}
